@@ -1,0 +1,83 @@
+---
+import { Menu } from 'lucide-astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage = 'https://digitalshiftou.com/screenshots/hero.webp' } =
+  Astro.props;
+const year = new Date().getFullYear();
+
+const navItems = [
+  { label: 'Products', href: '/#products' },
+  { label: 'Coming next', href: '/#upcoming' },
+  { label: 'How we build', href: '/#method' },
+  { label: 'Ownership', href: '/#ownership' },
+  { label: 'Team', href: '/team/' },
+  { label: 'Imprint', href: '/imprint/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://digitalshiftou.com" />
+    <meta property="og:image" content={ogImage} />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="section-inner header-inner">
+          <a class="brand" href="/" aria-label="Digital Shift OU home">
+            <img src="/logo.svg" alt="" />
+            <span>Digital Shift OU</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Main navigation">
+            {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+          </nav>
+
+          <details class="mobile-nav">
+            <summary aria-label="Open navigation">
+              <Menu class="menu-icon" aria-hidden="true" />
+            </summary>
+            <nav class="mobile-panel" aria-label="Mobile navigation">
+              {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+            </nav>
+          </details>
+        </div>
+      </header>
+
+      <slot />
+
+      <footer class="site-footer">
+        <div class="section-inner footer-inner">
+          <a class="footer-logo" href="/" aria-label="Digital Shift OU home">
+            <img src="/logo.svg" alt="" />
+            <span>Digital Shift OU</span>
+          </a>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="https://github.com/Digital-shift-OU">GitHub</a>
+            <a href="https://capgo.app">Capgo</a>
+            <a href="https://bewise.love">BeWise</a>
+            <a href="/team/">Team</a>
+            <a href="/imprint/">Imprint</a>
+            <span>© {year}</span>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

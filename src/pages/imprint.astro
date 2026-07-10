@@ -1,0 +1,65 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const legalInfo = [
+  { label: 'Company name', value: 'Digital shift OÜ' },
+  { label: 'Register code', value: '14236508' },
+  { label: 'Address', value: 'Sepapaja 6, 15551, Tallinn, Estonia' },
+  { label: 'Hosting', value: 'Cloudflare Edge' },
+  { label: 'Data storage', value: 'AWS eu-west-2 (London)' },
+  { label: 'Data processing', value: 'Cloudflare Edge and Supabase' },
+];
+---
+
+<SiteLayout
+  title="Imprint | Digital Shift OU"
+  description="Legal imprint and company information for Digital shift OÜ."
+>
+  <main class="legal-page">
+    <section class="page-hero legal-hero" aria-labelledby="imprint-title">
+      <div class="section-inner narrow-page">
+        <p class="eyebrow">Legal information.</p>
+        <h1 id="imprint-title">Imprint</h1>
+        <p class="page-hero-copy">
+          Company and infrastructure information for Digital Shift OU and digitalshiftou.com.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="company-info-title">
+      <div class="section-inner narrow-page">
+        <div class="section-heading">
+          <p class="section-kicker">Company information</p>
+          <h2 id="company-info-title">Digital shift OÜ</h2>
+          <p>
+            This page mirrors the legal information format used by Capgo and lists the registered
+            company details for Digital Shift OU.
+          </p>
+        </div>
+
+        <dl class="legal-list">
+          {
+            legalInfo.map((item) => (
+              <div class="legal-row">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="legal-note">
+          <p>
+            Digital Shift OU builds mobile apps based on web technology: HTML, CSS, and JavaScript.
+            Products include Capgo, BeWise, Memesis, and more apps in progress.
+          </p>
+          <a class="text-link" href="https://github.com/Digital-shift-OU">
+            GitHub organization
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

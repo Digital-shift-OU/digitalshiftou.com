@@ -1,0 +1,250 @@
+---
+import { ArrowUpRight, Code2, HeartHandshake, Rocket, ShieldCheck } from 'lucide-astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const teamMembers = [
+  {
+    name: 'Martin Donadieu',
+    role: 'Founder & Builder',
+    detail: 'Product direction, engineering, and customer feedback loops.',
+    image: '/team/martin-avatar.png',
+    alt: 'Martin Donadieu',
+  },
+  {
+    name: 'Michael',
+    role: 'Software Engineer',
+    detail: 'Native iOS and Android systems for mobile products.',
+    image: '/team/michael-profile.webp',
+    alt: 'Michael',
+  },
+  {
+    name: 'Jordan',
+    role: 'Full-Stack Engineer',
+    detail: 'Product interfaces, dashboards, and web app foundations.',
+    image: '/team/jordan-avatar.jpg',
+    alt: 'Jordan',
+  },
+  {
+    name: 'Valeria',
+    role: 'Project & Success Manager',
+    detail: 'Product delivery, onboarding, and customer success.',
+    image: '/team/valeria-avatar.jpg',
+    alt: 'Valeria',
+  },
+  {
+    name: 'Marie-Ange',
+    role: 'Accounting',
+    detail: 'Back-office operations and accounting support.',
+    image: '/team/marie-ange-profile.webp',
+    alt: 'Marie-Ange',
+  },
+  {
+    name: 'Adrien',
+    role: 'Mobile Developer',
+    detail: 'Capacitor developer experience and mobile implementation.',
+    image: '/team/adrien-profile.webp',
+    alt: 'Adrien',
+  },
+];
+
+const companyStats = [
+  { value: 'Bootstrapped', label: 'Ownership', detail: 'No VC money, no investor roadmap.' },
+  { value: 'HTML CSS JS', label: 'Core stack', detail: 'Mobile apps built from web technology.' },
+  { value: '6', label: 'Products listed', detail: 'Live apps, tools, and more in progress.' },
+  { value: `${teamMembers.length}`, label: 'Core team', detail: 'Engineering, product, support, and operations.' },
+];
+
+const principles = [
+  {
+    title: 'Self-funded by design',
+    icon: ShieldCheck,
+    body: 'Digital Shift OU is bootstrapped. We do not raise VC money because freedom matters more than growth pressure.',
+  },
+  {
+    title: 'Web tech for mobile',
+    icon: Code2,
+    body: 'We build with HTML, CSS, and JavaScript, then add native capability only where it improves the product.',
+  },
+  {
+    title: 'Close to users',
+    icon: HeartHandshake,
+    body: 'The same people building the apps also handle support, release quality, and product feedback.',
+  },
+];
+
+const timeline = [
+  {
+    year: '2017',
+    title: 'Digital shift OÜ is registered',
+    body: 'The company is set up in Estonia and becomes the home for independent product work.',
+  },
+  {
+    year: '2022',
+    title: 'Capgo starts',
+    body: 'The team builds live update infrastructure for Capacitor apps and keeps it open, inspectable, and practical.',
+  },
+  {
+    year: 'Now',
+    title: 'A portfolio of web-tech mobile apps',
+    body: 'Digital Shift OU builds focused products like Capgo, BeWise, Memesis, Devis Facile, and festival scanning tools.',
+  },
+];
+---
+
+<SiteLayout
+  title="Team | Digital Shift OU"
+  description="Meet the bootstrapped Digital Shift OU team building mobile apps with HTML, CSS, and JavaScript."
+  ogImage="https://digitalshiftou.com/team/capgo-val-michael-martin.webp"
+>
+  <main>
+    <section class="page-hero team-hero" aria-labelledby="team-title">
+      <div class="section-inner team-hero-grid">
+        <div>
+          <p class="eyebrow">Small team, practical products.</p>
+          <h1 id="team-title">The people behind Digital Shift OU.</h1>
+          <p class="page-hero-copy">
+            We are a bootstrapped team building mobile apps and developer tools from web
+            technology. The company stays small on purpose so product choices remain close to the
+            people using the apps.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/#products">
+              See the apps
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a class="button button-secondary" href="/imprint/">
+              Legal info
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <figure class="team-photo">
+          <img
+            src="/team/capgo-val-michael-martin.webp"
+            alt="Valeria, Michael, and Martin during a team offsite in Madeira"
+            width="1600"
+            height="900"
+          />
+          <figcaption>
+            Remote-first, with focused offsites where product planning, support reviews, and
+            engineering decisions happen together.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-label="Digital Shift OU facts">
+      <div class="section-inner metric-grid">
+        {
+          companyStats.map((stat) => (
+            <div class="metric-item">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+              <p>{stat.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="team-members-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Team</p>
+          <h2 id="team-members-title">A compact team building close to the product.</h2>
+          <p>
+            The same team works across product, native mobile, web interfaces, onboarding, support,
+            and operations. That keeps feedback short and decisions concrete.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          {
+            teamMembers.map((member) => (
+              <article class="team-member">
+                <div class="team-member-photo">
+                  <img src={member.image} alt={member.alt} width="384" height="384" loading="lazy" />
+                </div>
+                <h3>{member.name}</h3>
+                <p class="team-role">{member.role}</p>
+                <p>{member.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="principles-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">How we work</p>
+          <h2 id="principles-title">Independent by default.</h2>
+        </div>
+
+        <div class="principle-grid">
+          {
+            principles.map((principle) => {
+              const Icon = principle.icon;
+              return (
+                <article class="principle-item">
+                  <Icon aria-hidden="true" />
+                  <h3>{principle.title}</h3>
+                  <p>{principle.body}</p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="section-inner timeline-layout">
+        <div>
+          <p class="section-kicker">How we got here</p>
+          <h2 id="timeline-title">From independent company to product portfolio.</h2>
+        </div>
+        <div class="timeline-list">
+          {
+            timeline.map((item) => (
+              <article>
+                <strong>{item.year}</strong>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="founder-note-title">
+      <div class="section-inner founder-note">
+        <div class="founder-note-copy">
+          <p class="section-kicker">Founder note</p>
+          <h2 id="founder-note-title">Freedom is part of the product.</h2>
+          <blockquote>
+            "We stay bootstrapped because we want to keep choosing useful, sustainable products over
+            investor-driven growth theater. That freedom is why Digital Shift OU exists."
+          </blockquote>
+          <div class="founder-byline">
+            <img src="/team/martin-avatar.png" alt="Martin Donadieu" width="48" height="48" loading="lazy" />
+            <div>
+              <strong>Martin Donadieu</strong>
+              <span>Founder</span>
+            </div>
+          </div>
+        </div>
+        <div class="founder-badge" aria-hidden="true">
+          <Rocket />
+          <strong>No VC money</strong>
+          <span>Built to keep control of the work.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
