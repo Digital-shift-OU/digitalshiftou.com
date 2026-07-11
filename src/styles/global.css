@@ -962,6 +962,19 @@ a {
   gap: 24px;
 }
 
+.footer-identity {
+  display: grid;
+  gap: 8px;
+}
+
+.footer-identity address {
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.88rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
 .footer-logo {
   display: inline-flex;
   align-items: center;
