@@ -1,15 +1,20 @@
 ---
 import {
   ArrowUpRight,
-  CalendarDays,
+  CalendarCheck,
+  ChartLine,
   Code2,
   Dog,
   FileText,
   Gamepad2,
+  Globe,
+  Hammer,
   Heart,
+  Podcast,
   Rocket,
   ShieldCheck,
   Smartphone,
+  Ticket,
   Wrench,
 } from 'lucide-astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -36,10 +41,17 @@ const liveProducts = [
     description:
       'A daily motivation app that brings short, useful encouragement to the phone with a focused mobile experience.',
     tags: ['iOS', 'Motivation', 'Wellness'],
+    links: [
+      {
+        label: 'App Store',
+        url: 'https://apps.apple.com/us/app/bewise-daily-quotes-wisdom/id1448918843',
+      },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=ee.forgr.bewise' },
+    ],
   },
   {
-    name: 'Memesis',
-    url: 'https://memesis.fun',
+    name: 'Mimesis',
+    url: 'https://mimesis.fun',
     badge: 'Party app',
     icon: Gamepad2,
     color: '#6d4aff',
@@ -47,19 +59,120 @@ const liveProducts = [
     description:
       'A fast mime game for friends and family, designed around quick rounds, simple rules, and group play from one phone.',
     tags: ['Game', 'Friends', 'Mobile'],
+    links: [
+      {
+        label: 'App Store',
+        url: 'https://apps.apple.com/us/app/mimesis-charades-party-game/id1559423136',
+      },
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=ee.forgr.mimesis',
+      },
+    ],
+  },
+  {
+    name: 'Simple Fest',
+    url: 'https://simplefest.app',
+    badge: 'Live product',
+    icon: Ticket,
+    color: '#0f766e',
+    screenshot: '/screenshots/simple-fest.webp',
+    description:
+      'A ticket scanner for small events that checks QR tickets imported from CSV, Excel, or Google Sheets, with offline check-in synced across devices.',
+    tags: ['iOS', 'Android', 'Events'],
+    links: [
+      {
+        label: 'App Store',
+        url: 'https://apps.apple.com/us/app/simple-fest-ticket-scanner/id6821213687',
+      },
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=ee.forgr.festivalscan',
+      },
+    ],
+  },
+  {
+    name: 'Monday Quest',
+    url: 'https://mondayquest.com',
+    badge: 'Live product',
+    icon: CalendarCheck,
+    color: '#b45309',
+    screenshot: '/screenshots/monday-quest.webp',
+    description:
+      'A year of weekly challenges, one every Monday, with each day of the week ticked off in ink as the quest gets done.',
+    tags: ['Android', 'Challenges', 'Habits'],
+    links: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=ee.forgr.mondayquest',
+      },
+    ],
+  },
+  {
+    name: 'Auto Browse',
+    url: 'https://autobrowse.dev',
+    badge: 'Live product',
+    icon: Globe,
+    color: '#15803d',
+    screenshot: '/screenshots/auto-browse.webp',
+    description:
+      'An AI browser for the phone that reads pages, compares prices, and gets things done on the web for you.',
+    tags: ['Android', 'AI', 'Browser'],
+    links: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=app.capgo.browser',
+      },
+    ],
+  },
+  {
+    name: 'Forgr',
+    url: 'https://forgr.ee',
+    badge: 'Live product',
+    icon: Hammer,
+    color: '#c45b1c',
+    screenshot: '/screenshots/forgr-app.webp',
+    description:
+      'Make tiny personal tools just by chatting, then learn concepts by playing with them, all inside one mobile app.',
+    tags: ['Android', 'AI', 'Tools'],
+    links: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=app.capgo.mapp',
+      },
+    ],
+  },
+  {
+    name: 'Capve',
+    url: 'https://capve.app',
+    badge: 'Live product',
+    icon: ChartLine,
+    color: '#4d7c0f',
+    screenshot: '/screenshots/capve.webp',
+    description:
+      'One tracking dashboard for casino affiliates. Open source and self-hostable on Cloudflare.',
+    tags: ['Affiliates', 'Open source', 'SaaS'],
+    links: [
+      { label: 'Start trial', url: 'https://capve.app/register' },
+      { label: 'Pricing', url: 'https://capve.app/pricing' },
+      { label: 'GitHub', url: 'https://github.com/Cap-go/Capve' },
+    ],
+  },
+  {
+    name: 'capcast',
+    url: 'https://capcast.app',
+    badge: 'Live product',
+    icon: Podcast,
+    color: '#ea580c',
+    screenshot: '/screenshots/capcast.webp',
+    description:
+      'Every blog post becomes a podcast episode. Listed on Apple and Spotify. Linked back to your article.',
+    tags: ['Podcasts', 'Blogs', 'SaaS'],
+    links: [{ label: 'Sign up', url: 'https://capcast.app/register' }],
   },
 ];
 
 const upcomingProducts = [
-  {
-    name: 'Festival App',
-    badge: 'Coming next',
-    icon: CalendarDays,
-    color: '#0f766e',
-    screenshot: '/screenshots/festival.webp',
-    description:
-      'A local-first scanner for festival entrance, day passes, meals, drink tokens, CSV imports, and device sync.',
-  },
   {
     name: 'Devis Facile',
     badge: 'Coming next',
@@ -109,7 +222,7 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
 
 <SiteLayout
   title="Digital Shift OU - Web Tech Mobile Apps"
-  description="Digital Shift OU builds mobile apps based on web technologies: HTML, CSS, and JavaScript. Products include Capgo, BeWise, Memesis, and more to come."
+  description="Digital Shift OU builds mobile apps based on web technologies: HTML, CSS, and JavaScript. Products include Capgo, BeWise, Mimesis, Simple Fest, Monday Quest, Auto Browse, Forgr, Capve, capcast, and more to come."
 >
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -180,10 +293,18 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
                     <ul class="tag-list" role="list">
                       {product.tags.map((tag) => <li>{tag}</li>)}
                     </ul>
-                    <a class="text-link" href={product.url}>
-                      Open product
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
+                    <div class="product-links">
+                      <a class="text-link" href={product.url}>
+                        Open product
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                      {product.links?.map((link) => (
+                        <a class="text-link" href={link.url}>
+                          {link.label}
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </article>
               );

@@ -440,6 +440,12 @@ a {
   color: var(--product-color, var(--blue));
 }
 
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
 .upcoming-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
