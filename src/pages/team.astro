@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Code2, HeartHandshake, Rocket, ShieldCheck } from 'lucide-astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { liveProducts, productCount } from '../data/products';
 
 const teamMembers = [
   {
@@ -50,7 +51,7 @@ const teamMembers = [
 const companyStats = [
   { value: 'Bootstrapped', label: 'Ownership', detail: 'No VC money, no investor roadmap.' },
   { value: 'HTML CSS JS', label: 'Core stack', detail: 'Mobile apps built from web technology.' },
-  { value: '6', label: 'Products listed', detail: 'Live apps, tools, and more in progress.' },
+  { value: `${productCount}`, label: 'Products listed', detail: 'Live apps, tools, and more in progress.' },
   { value: `${teamMembers.length}`, label: 'Core team', detail: 'Engineering, product, support, and operations.' },
 ];
 
@@ -86,7 +87,7 @@ const timeline = [
   {
     year: 'Now',
     title: 'A portfolio of web-tech mobile apps',
-    body: 'Digital Shift OU builds focused products like Capgo, BeWise, Memesis, Devis Facile, and festival scanning tools.',
+    body: `Digital Shift OU builds focused products like ${liveProducts.map((product) => product.name).join(', ')}.`,
   },
 ];
 ---

@@ -1,84 +1,7 @@
 ---
-import {
-  ArrowUpRight,
-  CalendarDays,
-  Code2,
-  Dog,
-  FileText,
-  Gamepad2,
-  Heart,
-  Rocket,
-  ShieldCheck,
-  Smartphone,
-  Wrench,
-} from 'lucide-astro';
+import { ArrowUpRight, Code2, ShieldCheck, Smartphone, Wrench } from 'lucide-astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const liveProducts = [
-  {
-    name: 'Capgo',
-    url: 'https://capgo.app',
-    badge: 'Live product',
-    icon: Rocket,
-    color: '#1f7a55',
-    screenshot: '/screenshots/capgo.webp',
-    description:
-      'Open-source live updates and native build tooling for Capacitor apps, built for teams that need to ship fixes without waiting for app store review.',
-    tags: ['Capacitor', 'Live updates', 'SaaS'],
-  },
-  {
-    name: 'BeWise',
-    url: 'https://bewise.love',
-    badge: 'Live product',
-    icon: Heart,
-    color: '#c43f72',
-    screenshot: '/screenshots/bewise.webp',
-    description:
-      'A daily motivation app that brings short, useful encouragement to the phone with a focused mobile experience.',
-    tags: ['iOS', 'Motivation', 'Wellness'],
-  },
-  {
-    name: 'Memesis',
-    url: 'https://memesis.fun',
-    badge: 'Party app',
-    icon: Gamepad2,
-    color: '#6d4aff',
-    screenshot: '/screenshots/memesis.webp',
-    description:
-      'A fast mime game for friends and family, designed around quick rounds, simple rules, and group play from one phone.',
-    tags: ['Game', 'Friends', 'Mobile'],
-  },
-];
-
-const upcomingProducts = [
-  {
-    name: 'Festival App',
-    badge: 'Coming next',
-    icon: CalendarDays,
-    color: '#0f766e',
-    screenshot: '/screenshots/festival.webp',
-    description:
-      'A local-first scanner for festival entrance, day passes, meals, drink tokens, CSV imports, and device sync.',
-  },
-  {
-    name: 'Devis Facile',
-    badge: 'Coming next',
-    icon: FileText,
-    color: '#0d8b7e',
-    screenshot: '/screenshots/devis-facile.webp',
-    description:
-      'A simple quote and invoice builder for independents and small teams that need clean documents without spreadsheet drift.',
-  },
-  {
-    name: 'Dogfood Scanner',
-    badge: 'Coming next',
-    icon: Dog,
-    color: '#1f7a55',
-    screenshot: '/screenshots/dogfood-scanner.webp',
-    description:
-      'A label scanner that helps dog owners read ingredients and compare food quality from the aisle.',
-  },
-];
+import { heroShowcase, liveProducts, productCount, upcomingProducts } from '../data/products';
 
 const methods = [
   {
@@ -104,46 +27,62 @@ const methods = [
   },
 ];
 
-const productCount = liveProducts.length + upcomingProducts.length + 1;
 ---
 
 <SiteLayout
   title="Digital Shift OU - Web Tech Mobile Apps"
-  description="Digital Shift OU builds mobile apps based on web technologies: HTML, CSS, and JavaScript. Products include Capgo, BeWise, Memesis, and more to come."
+  description="Digital Shift OU builds mobile apps based on web technologies: HTML, CSS, and JavaScript. Products include Capgo, BeWise, Mimesis, Simple Fest, Monday Quest, Auto Browse, Forgr, Capve, capcast, and more to come."
 >
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="section-inner hero-content">
-        <p class="eyebrow">Mobile apps built from the web stack.</p>
-        <h1 id="hero-title">Digital Shift OU</h1>
-        <p class="hero-copy">
-          We build focused mobile apps based on HTML, CSS, and JavaScript. The same web
-          foundation lets us move fast, keep interfaces sharp, and ship across platforms with
-          less product debt.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#products">
-            See the apps
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a class="button button-secondary" href="https://github.com/Digital-shift-OU">
-            GitHub
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+      <div class="section-inner hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Mobile apps built from the web stack.</p>
+          <h1 id="hero-title">Digital Shift OU</h1>
+          <p class="hero-copy">
+            We build focused mobile apps based on HTML, CSS, and JavaScript. The same web
+            foundation lets us move fast, keep interfaces sharp, and ship across platforms with
+            less product debt.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">
+              See the apps
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a class="button button-secondary" href="https://github.com/Digital-shift-OU">
+              GitHub
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <div class="stats" aria-label="Digital Shift OU highlights">
+            <div class="stat">
+              <strong>{productCount}</strong>
+              <span>Products listed</span>
+            </div>
+            <div class="stat">
+              <strong>HTML CSS JS</strong>
+              <span>Core app stack</span>
+            </div>
+            <div class="stat">
+              <strong>Bootstrapped</strong>
+              <span>No VC roadmap</span>
+            </div>
+          </div>
         </div>
-        <div class="stats" aria-label="Digital Shift OU highlights">
-          <div class="stat">
-            <strong>{productCount}</strong>
-            <span>Products listed</span>
-          </div>
-          <div class="stat">
-            <strong>HTML CSS JS</strong>
-            <span>Core app stack</span>
-          </div>
-          <div class="stat">
-            <strong>Bootstrapped</strong>
-            <span>No VC roadmap</span>
-          </div>
+        <div class="hero-showcase" aria-hidden="true">
+          {
+            heroShowcase.map((product) => (
+              <figure class="showcase-window" style={`--product-color: ${product.color}`}>
+                <div class="showcase-bar">
+                  <span />
+                  <span />
+                  <span />
+                  <p>{product.url.replace('https://', '')}</p>
+                </div>
+                <img src={product.screenshot} alt="" width="1440" height="900" />
+              </figure>
+            ))
+          }
         </div>
       </div>
     </section>
@@ -166,7 +105,7 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
               return (
                 <article class="product-card" style={`--product-color: ${product.color}`}>
                   <div class="product-shot">
-                    <img src={product.screenshot} alt="" />
+                    <img src={product.screenshot} alt="" width="1440" height="900" loading="lazy" />
                   </div>
                   <div class="product-body">
                     <div class="product-title-row">
@@ -180,10 +119,18 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
                     <ul class="tag-list" role="list">
                       {product.tags.map((tag) => <li>{tag}</li>)}
                     </ul>
-                    <a class="text-link" href={product.url}>
-                      Open product
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
+                    <div class="product-links">
+                      <a class="text-link" href={product.url}>
+                        Open product
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                      {product.links?.map((link) => (
+                        <a class="text-link" href={link.url}>
+                          {link.label}
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </article>
               );
@@ -210,7 +157,14 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
               return (
                 <article class="upcoming-card" style={`--product-color: ${product.color}`}>
                   <div class="product-shot">
-                    <img src={product.screenshot} alt="" />
+                    {product.screenshot ? (
+                      <img src={product.screenshot} alt="" width="1200" height="750" loading="lazy" />
+                    ) : (
+                      <div class="shot-placeholder">
+                        <Icon aria-hidden="true" />
+                        <span>In development</span>
+                      </div>
+                    )}
                   </div>
                   <div class="product-body">
                     <div class="product-title-row">
@@ -294,18 +248,14 @@ const productCount = liveProducts.length + upcomingProducts.length + 1;
           <div class="legacy-copy" style="--product-color: #c45b1c">
             <p class="legacy-kicker">
               <Wrench aria-hidden="true" />
-              Former product
+              Former agency
             </p>
-            <h2 id="legacy-title">Forgr is part of the history.</h2>
+            <h2 id="legacy-title">Forgr started as an agency.</h2>
             <p>
-              We also made Forgr, the MVP agency at forgr.ee. We do not sell it anymore, but it
-              shaped the way Digital Shift OU builds: clear scope, tight execution, and useful
-              products over heavy process.
+              Forgr began as an MVP agency. We retired the agency, and the Forgr name now belongs
+              to the tiny-tools app above. The agency shaped the way Digital Shift OU builds: clear
+              scope, tight execution, and useful products over heavy process.
             </p>
-            <a class="text-link" href="https://forgr.ee">
-              View Forgr
-              <ArrowUpRight aria-hidden="true" />
-            </a>
           </div>
         </div>
       </div>
