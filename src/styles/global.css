@@ -1049,7 +1049,7 @@ a {
 
   .hero {
     min-height: 84svh;
-    background-position: center;
+    background-position: left center;
   }
 
   .hero-content {
