@@ -1,5 +1,8 @@
 import {
+  BellRing,
+  Bot,
   CalendarCheck,
+  Car,
   ChartLine,
   Dog,
   FileText,
@@ -7,9 +10,12 @@ import {
   Globe,
   Hammer,
   Heart,
+  Laptop,
   Podcast,
   Rocket,
+  Smartphone,
   Ticket,
+  Wrench,
 } from 'lucide-astro';
 
 export const liveProducts = [
@@ -162,6 +168,75 @@ export const liveProducts = [
       'Every blog post becomes a podcast episode. Listed on Apple and Spotify. Linked back to your article.',
     tags: ['Podcasts', 'Blogs', 'SaaS'],
     links: [{ label: 'Sign up', url: 'https://capcast.app/register' }],
+  },
+  {
+    name: 'Capsim',
+    url: 'https://capsim.app',
+    badge: 'Live product',
+    icon: Smartphone,
+    color: '#6d28d9',
+    screenshot: '/screenshots/capsim.webp',
+    description:
+      'Cloud iOS simulators and Android emulators for you and your AI agents, so an agent can reproduce a bug and send screenshots of the fix.',
+    tags: ['iOS', 'Android', 'AI agents'],
+    links: [{ label: 'Dashboard', url: 'https://capsim.app/dashboard' }],
+  },
+  {
+    name: 'caprun',
+    url: 'https://caprun.app',
+    badge: 'Live product',
+    icon: Laptop,
+    color: '#ea6c3c',
+    screenshot: '/screenshots/caprun.webp',
+    description:
+      'Disposable Mac sessions for AI agents and your own code: build iOS apps, run Swift tests and boot simulators over MCP, SDK or REST, paid by the minute.',
+    tags: ['macOS', 'AI agents', 'SaaS'],
+  },
+  {
+    name: 'Captern',
+    url: 'https://captern.app',
+    badge: 'Live product',
+    icon: BellRing,
+    color: '#1d4ed8',
+    screenshot: '/screenshots/captern.webp',
+    description:
+      'An open-source on-call pager for iPhone and Android. Your monitoring calls a URL and your phone rings like an alarm or an incoming call.',
+    tags: ['iOS', 'Android', 'Open source'],
+    links: [{ label: 'GitHub', url: 'https://github.com/Cap-go/ringops' }],
+  },
+  {
+    name: 'Rove',
+    url: 'https://rove.computer',
+    badge: 'Live product',
+    icon: Bot,
+    color: '#d97706',
+    screenshot: '/screenshots/rove.webp',
+    description:
+      'Chat with AI bots that each have their own cloud computer, memory, ticket board and routines, with live desktop takeover when they need a hand.',
+    tags: ['AI', 'Agents', 'SaaS'],
+  },
+  {
+    name: 'Madeira Service',
+    url: 'https://madeira-services.app',
+    badge: 'Live product',
+    icon: Wrench,
+    color: '#0e7490',
+    screenshot: '/screenshots/madeira-service.webp',
+    description:
+      'Find trusted local help on Madeira island. Verified providers send offers, clients pay them directly by MB WAY, free and without commission.',
+    tags: ['Madeira', 'Services', 'Marketplace'],
+    links: [{ label: 'Use on the web', url: 'https://madeira-services.app/app/' }],
+  },
+  {
+    name: 'tslap.store',
+    url: 'https://tslap.store',
+    badge: 'Live product',
+    icon: Car,
+    color: '#b91c1c',
+    screenshot: '/screenshots/tslap.webp',
+    description:
+      "Apps for the car's browser: navigation with speed camera alerts, a speed test, engine sound and friends on a map with walkie-talkie calls.",
+    tags: ['Car', 'Web apps', 'Navigation'],
   },
 ];
 
